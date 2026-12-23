@@ -6,14 +6,14 @@ const project = new GitHubActionProject({
   description:
     'Commit the working tree, push a head branch, and create or reuse the PR for that branch',
   dogfood: {
-    // F006's load-bearing behaviors (create path, re-run path) plus the F017
-    // parity behaviors, exercised end-to-end against this repo:
+    // The load-bearing behaviors (create path, re-run path) plus parity with
+    // peter-evans/create-pull-request, exercised end-to-end against this repo:
     //   R1 - the push must use the action's token even though checkout
     //        persisted a (here invalid) credential as an http extraheader
     //   R2 - the re-run path updates the reused PR's title and body
     //   R3 - the assignees input is honored on create and reuse
     //
-    // The job mints a short-lived builder GitHub App token (F020): the
+    // The job mints a short-lived builder GitHub App token: the
     // built-in github.token belongs to the GitHub Actions app, which is
     // platform-forbidden from creating or approving pull requests. The minted
     // token is also exposed to the shell steps as GH_TOKEN, since the org's
@@ -31,7 +31,7 @@ const project = new GitHubActionProject({
         ],
         inputs: {
           // The Actions app token cannot create PRs, so the action runs with
-          // the builder App token minted by the appToken step (F020).
+          // the builder App token minted by the appToken step.
           token: '${{ steps.token.outputs.token }}',
           'commit-message': 'test: dogfood ${{ github.run_id }}',
           branch: 'test/dogfood',

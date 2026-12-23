@@ -16,7 +16,7 @@ that commits the working tree, pushes a machine-owned head branch, and creates
 
 | Input | Required | Default | Notes |
 |---|---|---|---|
-| `token` | no | `${{ github.token }}` | A token permitted to create pull requests - the org's builder GitHub App token (F020) is recommended; the built-in `github.token` (GitHub Actions app) cannot create or approve PRs. The PR's `user` field is the **token owner**. |
+| `token` | no | `${{ github.token }}` | A token permitted to create pull requests - the org's builder GitHub App token is recommended; the built-in `github.token` (GitHub Actions app) cannot create or approve PRs. The PR's `user` field is the **token owner**. |
 | `commit-message` | yes | — | Full commit message (subject + body). |
 | `branch` | yes | — | Head branch name, e.g. `github-actions/upgrade-main`. Machine-owned; the action force-pushes it. |
 | `base` | no | `$GITHUB_REF_NAME` | Base branch for the PR. Pass it explicitly in a `pull_request` context, where `$GITHUB_REF_NAME` is the merge ref, not a branch. |
@@ -47,7 +47,7 @@ authorship rules) behaves as with the evans action.
 
 A token with `contents: write` + `pull-requests: write` that is permitted to
 create pull requests: the org's builder GitHub App token (minted per-run from
-the org-level `PROJEN_APP_ID` / `PROJEN_APP_PRIVATE_KEY` secrets, F020) is the
+the org-level `PROJEN_APP_ID` / `PROJEN_APP_PRIVATE_KEY` secrets) is the
 recommended identity. The built-in `github.token` has the right permissions but
 its owner (the GitHub Actions app) is platform-forbidden from creating or
 approving pull requests.

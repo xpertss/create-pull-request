@@ -10,7 +10,7 @@ inputs:
       is created by the token owner (PR `user` field), so pass a token that is
       permitted to create pull requests - the org's builder GitHub App token
       (minted per-run from the PROJEN_APP_ID / PROJEN_APP_PRIVATE_KEY secrets)
-      is the recommended identity (F020); the built-in github.token cannot
+      is the recommended identity; the built-in github.token cannot
       create or approve pull requests.
     default: ${{ github.token }}
   commit-message:
